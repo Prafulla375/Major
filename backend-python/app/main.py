@@ -348,8 +348,19 @@ def _export_rows(db: Session, user: User, category: str = "ALL", approved_only: 
 
 
 # ---------------------------------------------------------------------------
-# Health
+# Root & Health
 # ---------------------------------------------------------------------------
+@app.get("/")
+def root():
+    return {
+        "service": "LeadScout AI API (FastAPI + LangGraph)",
+        "status": "UP",
+        "frontend": "http://127.0.0.1:5173",
+        "docs": "http://127.0.0.1:8000/docs",
+        "health": "http://127.0.0.1:8000/health",
+    }
+
+
 @app.get("/health")
 @app.get("/actuator/health")
 def health():
